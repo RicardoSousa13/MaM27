@@ -1,8 +1,8 @@
 const hero = document.querySelector(".hero");
 const titleLines = document.querySelectorAll(".title-line");
 const layers = [];
-const weightStops = [100, 200, 300, 400, 500, 700, 900];
-const layerColors = ["#f0f0f0", "#000000", "#f0f0f0", "#000000", "#f0f0f0", "#000000", "#f0f0f0"];
+const weightStops = [300, 450, 600, 750, 900];
+const layerColors = ["#000000", "#f0f0f0", "#000000", "#f0f0f0", "#000000"];
 
 function createLayers(line) {
   const text = line.dataset.text;
@@ -11,7 +11,6 @@ function createLayers(line) {
     const layer = document.createElement("span");
     layer.className = "title-layer";
     layer.textContent = text;
-    layer.dataset.base = String(weight);
     layer.dataset.index = String(index);
     layer.style.setProperty("--layer-color", layerColors[index]);
     layer.style.setProperty("--layer-weight", weight);
@@ -41,11 +40,11 @@ function updateWeights() {
 
   layers.forEach((layer) => {
     const index = Number(layer.dataset.index);
-    const base = Number(layer.dataset.base);
-    const phase = index * 0.88;
-    const movement = Math.sin(pointerX * 4.7 + pointerY * 2.4 + phase) * 250;
-    const counterMovement = Math.cos(pointerY * 5.2 - pointerX * 2.7 + phase * 0.72) * 90;
-    const weight = Math.round(Math.min(900, Math.max(100, base + movement + counterMovement)) / 10) * 10;
+    const phase = index * 1.15;
+    const horizontalWave = Math.sin(pointerX * 4.7 + pointerY * 2.4 + phase);
+    const verticalWave = Math.cos(pointerY * 5.2 - pointerX * 2.7 + phase * 0.72);
+    const normalizedWeight = (horizontalWave * 0.72 + verticalWave * 0.28 + 1) / 2;
+    const weight = Math.round((300 + normalizedWeight * 600) / 10) * 10;
     layer.style.setProperty("--layer-weight", weight);
   });
 
