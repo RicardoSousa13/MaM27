@@ -2,13 +2,21 @@
   box-sizing: border-box;
 }
 
+@font-face {
+  font-family: SelectaTrial;
+  src: url("fonts/SelectaVFTrialUnlicensed.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
-  --paper: #f3d9d9;
-  --ink: #190705;
+  --paper: #f0f0f0;
+  --ink: #000000;
   --gutter: clamp(12px, 1.3vw, 22px);
   --page-pad: clamp(12px, 1.25vw, 20px);
-  --font-display: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: SelectaTrial, system-ui, -apple-system, sans-serif;
 }
 
 html,
@@ -73,7 +81,7 @@ body {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: rgb(25 7 5 / 38%);
+  color: rgb(0 0 0 / 38%);
   text-align: right;
 }
 
@@ -111,9 +119,13 @@ body {
 }
 
 .title-line {
+  position: relative;
   display: block;
-  white-space: nowrap;
+  width: 100%;
   height: 0.72em;
+  line-height: 1;
+  white-space: nowrap;
+  isolation: isolate;
 }
 
 .line-mam {
@@ -121,50 +133,37 @@ body {
 }
 
 .line-instrumentos {
-  position: relative;
-  z-index: 2;
   font-size: 0.93em;
 }
 
 .line-para {
-  position: relative;
-  z-index: 1;
   font-size: 1em;
 }
 
 .line-futuro {
-  position: relative;
-  z-index: 2;
   font-size: 1.03em;
 }
 
 .line-nao {
-  position: relative;
-  z-index: 1;
   font-size: 0.78em;
 }
 
 .line-obsoleto {
-  position: relative;
-  z-index: 2;
   font-size: 0.9em;
 }
 
-.glyph {
-  display: inline-block;
-  font-weight: var(--glyph-weight, 500);
-  font-variation-settings: "wght" var(--glyph-weight, 500);
-  transition: font-weight 180ms ease-out;
-}
-
-.glyph.outline {
-  color: transparent;
-  -webkit-text-stroke: max(1px, 0.009em) var(--ink);
-  paint-order: stroke fill;
-}
-
-.glyph.space {
-  width: 0.27em;
+.title-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: var(--layer-color);
+  font-family: SelectaTrial, system-ui, -apple-system, sans-serif;
+  font-weight: var(--layer-weight, 400);
+  font-variation-settings: "wght" var(--layer-weight, 400);
+  line-height: inherit;
+  letter-spacing: inherit;
+  text-align: center;
+  transition: font-variation-settings 180ms ease-out;
 }
 
 .sr-only {
@@ -239,7 +238,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glyph {
+  .title-layer {
     transition: none;
   }
 }
