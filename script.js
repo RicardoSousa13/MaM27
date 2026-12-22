@@ -1,21 +1,36 @@
 const hero = document.querySelector(".hero");
 const titleLines = document.querySelectorAll(".title-line");
 const layers = [];
-const weightStops = [300, 450, 600, 750, 900];
-const layerColors = ["#000000", "#f0f0f0", "#000000", "#f0f0f0", "#000000"];
+const layerColors = ["#000000", "#F0F0F0", "#DEDEDE", "#000000"];
+const initialPattern = [300, 400, 300, 900, 500, 300, 700, 900];
 
 function createLayers(line) {
   const text = line.dataset.text;
 
-  weightStops.forEach((weight, index) => {
+  layerColors.forEach((color, layerIndex) => {
     const layer = document.createElement("span");
     layer.className = "title-layer";
-    layer.textContent = text;
-    layer.dataset.index = String(index);
-    layer.style.setProperty("--layer-color", layerColors[index]);
-    layer.style.setProperty("--layer-weight", weight);
+    layer.style.setProperty("--layer-color", color);
+    layer.dataset.index = String(layerIndex);
+
+    Array.from(text).forEach((character, characterIndex) => {
+      if (character === " ") {
+        layer.append(document.createTextNode(" "));
+        return;
+      }
+
+      const glyph = document.createElement("span");
+      const patternIndex = (characterIndex + layerIndex * 2) % initialPattern.length;
+      const initialWeight = initialPattern[patternIndex];
+      glyph.className = "title-glyph";
+      glyph.textContent = character;
+      glyph.dataset.phase = String(characterIndex + layerIndex * 8);
+      glyph.style.setProperty("--glyph-weight", initialWeight);
+      layer.append(glyph);
+      layers.push(glyph);
+    });
+
     line.append(layer);
-    layers.push(layer);
   });
 }
 
@@ -38,14 +53,13 @@ function updateWeights() {
   pointerX += (targetX - pointerX) * 0.14;
   pointerY += (targetY - pointerY) * 0.14;
 
-  layers.forEach((layer) => {
-    const index = Number(layer.dataset.index);
-    const phase = index * 1.15;
+  layers.forEach((glyph) => {
+    const phase = Number(glyph.dataset.phase) * 0.47;
     const horizontalWave = Math.sin(pointerX * 4.7 + pointerY * 2.4 + phase);
     const verticalWave = Math.cos(pointerY * 5.2 - pointerX * 2.7 + phase * 0.72);
     const normalizedWeight = (horizontalWave * 0.72 + verticalWave * 0.28 + 1) / 2;
     const weight = Math.round((300 + normalizedWeight * 600) / 10) * 10;
-    layer.style.setProperty("--layer-weight", weight);
+    glyph.style.setProperty("--glyph-weight", weight);
   });
 
   const settled = Math.abs(targetX - pointerX) + Math.abs(targetY - pointerY) < 0.002;

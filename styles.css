@@ -128,41 +128,21 @@ body {
   isolation: isolate;
 }
 
-.line-mam {
-  font-size: 0.9em;
-}
-
-.line-instrumentos {
-  font-size: 0.93em;
-}
-
-.line-para {
-  font-size: 1em;
-}
-
-.line-futuro {
-  font-size: 1.03em;
-}
-
-.line-nao {
-  font-size: 0.78em;
-}
-
-.line-obsoleto {
-  font-size: 0.9em;
-}
-
 .title-layer {
   position: absolute;
   inset: 0;
   display: block;
   color: var(--layer-color);
   font-family: SelectaTrial, system-ui, -apple-system, sans-serif;
-  font-weight: var(--layer-weight, 400);
-  font-variation-settings: "wght" var(--layer-weight, 400);
+  font-synthesis: none;
   line-height: inherit;
   letter-spacing: inherit;
   text-align: center;
+}
+
+.title-glyph {
+  font-weight: var(--glyph-weight, 500);
+  font-variation-settings: "wght" var(--glyph-weight, 500);
   transition: font-variation-settings 180ms ease-out;
 }
 
@@ -215,16 +195,8 @@ body {
   .hero-title {
     font-size: clamp(43px, 12.2vw, 90px);
     line-height: 0.7;
-    letter-spacing: -0.09em;
   }
 
-  .line-instrumentos {
-    font-size: 0.83em;
-  }
-
-  .line-obsoleto {
-    font-size: 0.87em;
-  }
 }
 
 @media (max-width: 380px) {
@@ -238,7 +210,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title-layer {
+  .title-glyph {
     transition: none;
   }
 }
