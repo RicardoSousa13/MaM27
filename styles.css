@@ -158,7 +158,7 @@ body {
   grid-column: 11 / span 2;
   display: block;
   color: rgb(0 0 0 / 38%);
-  text-align: right;
+  text-align: left;
 }
 
 .nav-item em {
@@ -225,7 +225,6 @@ body {
   letter-spacing: 0;
   vertical-align: top;
   font-weight: var(--glyph-weight, 500);
-  font-variation-settings: "wght" var(--glyph-weight, 500);
 }
 
 .title-space {
@@ -290,7 +289,7 @@ body {
   }
 
   .hero-title {
-    font-size: clamp(43px, 12.2vw, 90px);
+    font-size: clamp(43px, 16vw, 120px);
   }
 
   .about {
@@ -305,7 +304,7 @@ body {
 
 @media (max-width: 380px) {
   .hero-title {
-    font-size: 11.6vw;
+    font-size: 15vw;
   }
 }
 

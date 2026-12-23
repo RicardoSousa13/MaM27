@@ -6,9 +6,9 @@ const weightPairs = new Map();
 const layerColors = ["#DEDEDE", "#606060", "#F0F0F0", "#000000"];
 const initialPattern = [300, 400, 300, 900, 500, 300, 700, 900];
 const maxBlackGlyphsOnTopLayer = 11;
-const frameInterval = 1000 / 30;
+const frameInterval = 1000 / 60;
 const pointerDeadZone = 5;
-const weightEase = 0.18;
+const weightEase = 0.24;
 
 function getSeed(lineIndex, layerIndex, characterIndex, salt) {
   const seed = Math.sin((lineIndex + 1) * 12.9898 + (layerIndex + 1) * 78.233 + (characterIndex + 1) * 37.719 + salt * 19.19) * 43758.5453;
@@ -227,14 +227,14 @@ function updateWeights(timestamp) {
   }
   lastFrame = timestamp;
 
-  pointerX += (targetPointerX - pointerX) * 0.2;
-  pointerY += (targetPointerY - pointerY) * 0.2;
-  pointerSpeed += (targetPointerSpeed - pointerSpeed) * 0.38;
+  pointerX += (targetPointerX - pointerX) * 0.3;
+  pointerY += (targetPointerY - pointerY) * 0.3;
+  pointerSpeed += (targetPointerSpeed - pointerSpeed) * 0.45;
   const directionDifference = Math.atan2(
     Math.sin(targetPointerDirection - pointerDirection),
     Math.cos(targetPointerDirection - pointerDirection),
   );
-  pointerDirection += directionDifference * 0.2;
+  pointerDirection += directionDifference * 0.3;
   targetPointerSpeed *= 0.72;
   if (targetPointerSpeed < 0.015) targetPointerSpeed = 0;
 
