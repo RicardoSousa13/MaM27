@@ -312,3 +312,71 @@ if ("IntersectionObserver" in window && !reducedMotion) {
 } else {
   revealElements.forEach((element) => element.classList.add("is-revealed"));
 }
+
+const participants = [
+  { origin: "IT", name: "Andrea Faraguna" },
+  { origin: "AU", name: "Anthony Gill" },
+  { origin: "TH / JP", name: "Bangkok Tokyo" },
+  { origin: "CL", name: "Cecilia Puga e Paula Velasco" },
+  { origin: "NO / DE", name: "Dyvik Kahlen" },
+  { origin: "PT", name: "fala" },
+  { origin: "IE", name: "fuinneamh workshop" },
+  { origin: "LT / PT", name: "urbaite" },
+  { origin: "BR", name: "Gustavo Utrabo" },
+  { origin: "FR", name: "Jean Benoit" },
+  { origin: "ES / IT", name: "Lanza" },
+  { origin: "IT", name: "Sofia Albrigo / heavy industries" },
+  { origin: "JP", name: "Suzuko Yamada" },
+  { origin: "ES", name: "Takk" },
+  { origin: "RS", name: "ten studio" },
+  { origin: "BE", name: "Theo de Meyer" },
+];
+
+const participantList = document.querySelector(".participant-list");
+const participantVisual = document.querySelector(".participant-visual");
+
+function showParticipant(row) {
+  participantList.querySelectorAll(".is-active").forEach((activeRow) => activeRow.classList.remove("is-active"));
+  row.classList.add("is-active");
+  participantList.classList.add("is-hovering");
+  participantVisual.classList.add("is-visible");
+}
+
+participants.forEach(({ origin, name }) => {
+  const row = document.createElement("li");
+  row.className = "participant-row";
+
+  const country = document.createElement("span");
+  country.className = "participant-origin";
+  country.textContent = origin;
+
+  const trigger = document.createElement("button");
+  trigger.className = "participant-trigger";
+  trigger.type = "button";
+  trigger.textContent = name;
+
+  const year = document.createElement("span");
+  year.className = "participant-year";
+  year.textContent = "0000 (ano de nascimento)";
+
+  row.append(country, trigger, year);
+  participantList.append(row);
+
+  trigger.addEventListener("pointerenter", () => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    showParticipant(row);
+  });
+
+  trigger.addEventListener("focus", () => showParticipant(row));
+});
+
+function clearParticipantHighlight() {
+  participantList.classList.remove("is-hovering");
+  participantVisual.classList.remove("is-visible");
+  participantList.querySelectorAll(".is-active").forEach((row) => row.classList.remove("is-active"));
+}
+
+participantList.addEventListener("pointerleave", clearParticipantHighlight);
+participantList.addEventListener("focusout", (event) => {
+  if (!participantList.contains(event.relatedTarget)) clearParticipantHighlight();
+});
