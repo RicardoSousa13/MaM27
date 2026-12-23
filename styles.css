@@ -215,13 +215,15 @@ body {
   box-decoration-break: clone;
 }
 
-.nav-item {
+.nav-item,
+.event-dates {
   color: inherit;
   pointer-events: auto;
   text-decoration: none;
 }
 
-.nav-item:focus-visible {
+.nav-item:focus-visible,
+.event-dates:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
